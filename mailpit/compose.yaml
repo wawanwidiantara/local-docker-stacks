@@ -1,0 +1,13 @@
+services:
+  mailpit:
+    image: axllent/mailpit:v1.27
+    container_name: mailpit-container
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP server
+      - "8025:8025" # Web UI + API
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

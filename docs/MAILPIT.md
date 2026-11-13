@@ -1,4 +1,4 @@
-# MailHog Documentation
+# Mailpit Documentation
 
 > **Note:** Personal development setup. Not production-ready.
 
@@ -9,14 +9,14 @@
 | **Version**     | v1.0.1                 |
 | **SMTP Port**   | 1025                   |
 | **Web UI Port** | 8025                   |
-| **Container**   | mailhog-container      |
-| **Image**       | mailhog/mailhog:v1.0.1 |
+| **Container**   | mailpit-container      |
+| **Image**       | axllent/mailpit:v1.27 |
 
 ---
 
-## 🎯 What is MailHog?
+## 🎯 What is Mailpit?
 
-MailHog is an email testing tool for developers. It captures emails sent from your application and displays them in a web interface - perfect for testing without sending real emails.
+Mailpit is an email testing tool for developers. It captures emails sent from your application and displays them in a web interface - perfect for testing without sending real emails.
 
 ### Features:
 
@@ -32,17 +32,17 @@ MailHog is an email testing tool for developers. It captures emails sent from yo
 ## Quick Start
 
 ```bash
-# Start MailHog
-make up mailhog
+# Start Mailpit
+make up mailpit
 
 # Access Web UI
 # http://localhost:8025
 
 # Check status
-make ps mailhog
+make ps mailpit
 
 # View logs
-make logs mailhog
+make logs mailpit
 ```
 
 ---
@@ -56,7 +56,7 @@ make logs mailhog
 
 ### SMTP Settings
 
-Configure your application to send emails through MailHog:
+Configure your application to send emails through Mailpit:
 
 ```
 Host: localhost
@@ -68,7 +68,7 @@ TLS/SSL: No
 
 ---
 
-## 🔌 Using MailHog
+## 🔌 Using Mailpit
 
 ### Python (smtplib)
 
@@ -83,10 +83,10 @@ msg['From'] = 'sender@example.com'
 msg['To'] = 'recipient@example.com'
 msg['Subject'] = 'Test Email'
 
-body = 'This is a test email sent through MailHog'
+body = 'This is a test email sent through Mailpit'
 msg.attach(MIMEText(body, 'plain'))
 
-# Send via MailHog
+# Send via Mailpit
 with smtplib.SMTP('localhost', 1025) as server:
     server.send_message(msg)
 
@@ -109,8 +109,8 @@ const mailOptions = {
   from: "sender@example.com",
   to: "recipient@example.com",
   subject: "Test Email",
-  text: "This is a test email sent through MailHog",
-  html: "<p>This is a <strong>test email</strong> sent through MailHog</p>",
+  text: "This is a test email sent through Mailpit",
+  html: "<p>This is a <strong>test email</strong> sent through Mailpit</p>",
 };
 
 await transporter.sendMail(mailOptions);
@@ -132,7 +132,7 @@ $mail->SMTPAuth = false;
 $mail->setFrom('sender@example.com');
 $mail->addAddress('recipient@example.com');
 $mail->Subject = 'Test Email';
-$mail->Body = 'This is a test email sent through MailHog';
+$mail->Body = 'This is a test email sent through Mailpit';
 
 $mail->send();
 echo 'Email sent! Check http://localhost:8025';
@@ -190,20 +190,20 @@ Access http://localhost:8025 to:
 
 ### API Endpoints
 
-MailHog provides a RESTful API:
+Mailpit provides a RESTful API:
 
 ```bash
-# Get all messages
-curl http://localhost:8025/api/v2/messages
+# List messages
+curl http://localhost:8025/api/v1/messages
 
 # Get specific message
-curl http://localhost:8025/api/v2/messages/{message_id}
+curl http://localhost:8025/api/v1/message/{message_id}
 
 # Delete all messages
 curl -X DELETE http://localhost:8025/api/v1/messages
 
 # Search messages
-curl http://localhost:8025/api/v2/search?kind=to&query=user@example.com
+curl "http://localhost:8025/api/v1/search?query=to:user@example.com"
 ```
 
 ### Python API Example
@@ -212,13 +212,13 @@ curl http://localhost:8025/api/v2/search?kind=to&query=user@example.com
 import requests
 
 # Fetch all emails
-response = requests.get('http://localhost:8025/api/v2/messages')
+response = requests.get('http://localhost:8025/api/v1/messages')
 messages = response.json()
 
-for msg in messages['items']:
-    print(f"From: {msg['From']['Mailbox']}@{msg['From']['Domain']}")
-    print(f"Subject: {msg['Content']['Headers']['Subject'][0]}")
-    print(f"Body: {msg['Content']['Body']}")
+for msg in messages['messages']:
+    print(f"From: {msg['From']['Address']}")
+    print(f"Subject: {msg['Subject']}")
+    print(f"Snippet: {msg['Snippet']}")
     print("---")
 
 # Delete all emails
@@ -235,7 +235,7 @@ When running applications in Docker, use the container name:
 
 ```python
 # Python example for dockerized app
-with smtplib.SMTP('mailhog-container', 1025) as server:
+with smtplib.SMTP('mailpit-container', 1025) as server:
     server.send_message(msg)
 ```
 
@@ -247,9 +247,9 @@ def test_user_registration():
     # Register user
     register_user(email='test@example.com')
 
-    # Check MailHog for confirmation email
-    response = requests.get('http://localhost:8025/api/v2/messages')
-    messages = response.json()['items']
+    # Check Mailpit for confirmation email
+    response = requests.get('http://localhost:8025/api/v1/messages')
+    messages = response.json()['messages']
 
     # Verify email was sent
     assert any(
@@ -298,19 +298,19 @@ Capture emails in staging/demo environments.
 
 ```bash
 # Check if container is running
-docker ps | grep mailhog
+docker ps | grep mailpit
 
 # Check logs
-make logs mailhog
+make logs mailpit
 
 # Restart service
-make restart mailhog
+make restart mailpit
 ```
 
 ### Emails Not Appearing
 
 1. Verify SMTP settings (host: localhost, port: 1025)
-2. Check MailHog logs for errors
+2. Check Mailpit logs for errors
 3. Try sending test email via curl:
 
 ```bash
@@ -330,15 +330,15 @@ EOF
 
 ## Resources
 
-- **Docs:** https://github.com/mailhog/MailHog
-- **API Documentation:** https://github.com/mailhog/MailHog/blob/master/docs/APIv2.md
-- **Docker Hub:** https://hub.docker.com/r/mailhog/mailhog
+- **Docs:** https://github.com/axllent/mailpit
+- **API Documentation:** https://github.com/axllent/mailpit/blob/master/docs/APIv2.md
+- **Docker Hub:** https://hub.docker.com/r/axllent/mailpit
 
 ---
 
 ## Best Practices
 
-1. **Don't use in production** - MailHog is for development/testing only
+1. **Don't use in production** - Mailpit is for development/testing only
 2. **Clear emails regularly** - Prevents memory buildup
 3. **Use for automated tests** - Verify email content in CI/CD
 4. **Check both HTML and text** - Ensure both versions render correctly
@@ -356,29 +356,29 @@ import requests
 import time
 
 @pytest.fixture
-def clear_mailhog():
-    """Clear MailHog before each test"""
+def clear_mailpit():
+    """Clear Mailpit before each test"""
     requests.delete('http://localhost:8025/api/v1/messages')
     yield
     requests.delete('http://localhost:8025/api/v1/messages')
 
-def test_welcome_email(clear_mailhog):
+def test_welcome_email(clear_mailpit):
     # Trigger email
     send_welcome_email('user@example.com')
 
     # Wait for email
     time.sleep(1)
 
-    # Fetch from MailHog
-    response = requests.get('http://localhost:8025/api/v2/messages')
-    messages = response.json()['items']
+    # Fetch from Mailpit
+    response = requests.get('http://localhost:8025/api/v1/messages')
+    messages = response.json()['messages']
 
     # Assertions
     assert len(messages) == 1
-    assert 'Welcome' in messages[0]['Content']['Headers']['Subject'][0]
-    assert 'user@example.com' in messages[0]['To'][0]['Mailbox']
+    assert 'Welcome' in messages[0]['Subject']
+    assert 'user@example.com' == messages[0]['To'][0]['Address']
 ```
 
 ---
 
-**Need help?** Check the [main README](../README.md) or [MailHog GitHub](https://github.com/mailhog/MailHog).
+**Need help?** Check the [main README](../README.md) or [Mailpit GitHub](https://github.com/axllent/mailpit).

@@ -196,13 +196,13 @@ LABEL_STUDIO_PASSWORD=your_secure_password
 make up postgresql labelstudio
 ```
 
-### With MinIO (Optional - Cloud Storage)
+### With RustFS (Optional - Cloud Storage)
 
 ```bash
-# Store images/media in MinIO instead of local storage
-make up minio labelstudio
+# Store images/media in RustFS instead of local storage
+make up rustfs labelstudio
 # Configure in Label Studio UI: Settings → Cloud Storage → S3
-# Endpoint: http://minio-container:9000
+# Endpoint: http://rustfs-container:9000
 ```
 
 ### With MLflow (ML Pipeline)

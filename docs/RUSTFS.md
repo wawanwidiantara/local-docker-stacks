@@ -1,8 +1,6 @@
 # RustFS
 
-S3-compatible object storage (Apache 2.0). Drop-in alternative to MinIO for local dev.
-
-> Uses the same ports as MinIO (9000/9001). Stop one before starting the other.
+S3-compatible object storage (Apache 2.0) for local dev.
 
 ## Quick start
 
@@ -41,4 +39,3 @@ aws --endpoint-url http://localhost:9000 s3 ls
 
 - Single-disk mode (`RUSTFS_VOLUMES=/data`). The `rustfs-init` container chowns volumes to uid 10001 then exits.
 - Image is pinned to `rustfs/rustfs:1.0.3`.
-- Existing MinIO data (`minio_minio-data` volume) is not migrated. Use `mc mirror` or `aws s3 sync` to copy buckets.

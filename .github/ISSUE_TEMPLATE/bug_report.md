@@ -18,7 +18,6 @@ assignees: ''
 - [ ] PostgreSQL
 - [ ] Redis
 - [ ] MongoDB
-- [ ] MinIO
 - [ ] RustFS
 - [ ] Makefile
 - [ ] Other (please specify)

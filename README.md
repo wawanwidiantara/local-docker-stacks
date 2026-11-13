@@ -34,7 +34,6 @@ make down postgresql redis          # Stop services
 
 | Service   | Ports      | Web UI                | Documentation                  |
 | --------- | ---------- | --------------------- | ------------------------------ |
-| **MinIO** | 9000, 9001 | http://localhost:9001 | [📖 Full Guide](docs/MINIO.md) |
 | **RustFS** | 9000, 9001 | http://localhost:9001 | [📖 Full Guide](docs/RUSTFS.md) |
 | **Kafka** | 9092, 8080 | http://localhost:8080 | [📖 Coming Soon]()             |
 
@@ -51,7 +50,7 @@ make down postgresql redis          # Stop services
 
 | Service      | Ports      | Web UI                | Documentation                    |
 | ------------ | ---------- | --------------------- | -------------------------------- |
-| **MailHog**  | 1025, 8025 | http://localhost:8025 | [📖 Full Guide](docs/MAILHOG.md) |
+| **Mailpit**  | 1025, 8025 | http://localhost:8025 | [📖 Full Guide](docs/MAILPIT.md) |
 | **Metabase** | 3001       | http://localhost:3001 | [📖 Coming Soon]()               |
 | **n8n**      | 5678       | http://localhost:5678 | [📖 Full Guide](docs/N8N.md)     |
 
@@ -110,7 +109,7 @@ make db-export <service> <db>       # Export to SQL file
 make db-import <service> <file>     # Import SQL file
 ```
 
-Services: `postgresql`, `mysql`, `mongodb`, `redis`, `mssql-server`, `minio`, `rustfs`, `mailhog`, `mlflow`, `qdrant`, `chromadb`, `metabase`, `kafka`, `labelstudio`, `n8n`
+Services: `postgresql`, `mysql`, `mongodb`, `redis`, `mssql-server`, `rustfs`, `mailpit`, `mlflow`, `qdrant`, `chromadb`, `metabase`, `kafka`, `labelstudio`, `n8n`
 
 ---
 
@@ -123,9 +122,8 @@ Services: `postgresql`, `mysql`, `mongodb`, `redis`, `mssql-server`, `minio`, `r
 | MongoDB      | `localhost:27017`     | `admin` / `password`          |
 | Redis        | `localhost:6379`      | Password: `redispassword`     |
 | MSSQL        | `localhost:1433`      | `sa` / `YourStrong!Passw0rd`  |
-| MinIO        | http://localhost:9001 | `minioadmin` / `minioadmin`   |
 | RustFS       | http://localhost:9001 | `rustfsadmin` / `rustfsadmin` |
-| MailHog      | http://localhost:8025 | No auth                       |
+| Mailpit      | http://localhost:8025 | No auth                       |
 | MLflow       | http://localhost:5000 | No auth                       |
 | Metabase     | http://localhost:3001 | Setup on first login          |
 | Label Studio | http://localhost:8082 | `admin@example.com` / `admin` |
@@ -159,7 +157,6 @@ Container hostnames:
 - MySQL: `mysql-container:3306`
 - Redis: `redis-container:6379`
 - MongoDB: `mongo-container:27017`
-- MinIO: `minio-container:9000`
 - RustFS: `rustfs-container:9000`
 
 ---

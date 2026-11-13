@@ -299,16 +299,16 @@ predictions = model.predict(X_test)
 
 ## Integration
 
-### With MinIO (Artifact Storage)
+### With RustFS (Artifact Storage)
 
 ```python
 import os
 
 os.environ['MLFLOW_S3_ENDPOINT_URL'] = 'http://localhost:9000'
-os.environ['AWS_ACCESS_KEY_ID'] = 'minioadmin'
-os.environ['AWS_SECRET_ACCESS_KEY'] = 'minioadmin'
+os.environ['AWS_ACCESS_KEY_ID'] = 'rustfsadmin'
+os.environ['AWS_SECRET_ACCESS_KEY'] = 'rustfsadmin'
 
-# Artifacts will be stored in MinIO
+# Artifacts will be stored in RustFS
 with mlflow.start_run():
     mlflow.log_artifact("large_model.pkl")
 ```
